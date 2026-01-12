@@ -46,11 +46,13 @@ fun Home() {
         Button(onClick = { tasks = sortByDueDate(tasks) }) { Text("Sort duedate") }
 
         Button(onClick = { tasks = taskList }) { Text("Show all") }
+
         Text(text = "Tasks")
+
         tasks.forEach { task ->
             Row(modifier = Modifier.padding(vertical = 6.dp)
             ) {
-                Text(text = "${task.title} (${task.done})", modifier = Modifier.weight(1f))
+                Text("${task.title}  ${if(task.done) "DONE" else ""}", modifier = Modifier.weight(1f))
 
                 Button(onClick = { tasks = toggleDone(tasks, task.id) }) { Text("done")
                 }
